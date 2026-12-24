@@ -1,0 +1,33 @@
+Malware Chapter
+Types of IoCs:-
+1: Networking IoCs
+2: Malware IoCs
+e.g Task Manager - Suspicious programming functions/ methods implementation/ dependencies 
+- (aka hooks)#
+3:
+4:
+5:
+6:
+7:
+
+Task Manager Buff:
+Process hacker - Can see which process running dependently
+Sysinternal suite process explorer - 
+
+LOTL(Living Off The Land) Attacks
+fileless malware or LOL bins (binary) attack
+
+Popular system processes to create fake processes.
+rundll.exe
+svchost.exe
+conhost.exe
+dwm.ext
+
+MCQ
+Identify following system processes that may be suspicious malware.
+I rundll16.exe
+II conhost.exe
+III dwm.exe
+IV svchost.exe
+
+I is suspicious, it is rundll32.

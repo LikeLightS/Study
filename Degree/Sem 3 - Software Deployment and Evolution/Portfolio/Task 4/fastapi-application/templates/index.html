@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Docker Item List</title>
+</head>
+<body style="font-family: Arial, Helvetica, sans-serif; margin: 30px; ">
+    <h1>Item List</h1>
+
+    <form action="/add" method="post">
+        <input type="text" name="item" placeholder="Enter item" required>
+        <button type="submit">Add Item</button>
+    </form>
+
+    <h2>Current Item List:</h2>
+    <ul>
+        {% for item in items%}
+        <li>{{item}}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

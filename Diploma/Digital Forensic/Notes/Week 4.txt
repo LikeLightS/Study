@@ -1,0 +1,39 @@
+Steganography (ADS allows it) - conceiling messages in a data. (Image in video, Text in image)
+
+EXIF is a metadata file, Example, other information of an image including, lighting level, blur level, effects, etc.
+
+C:\>dir/a:h in terminal
+a = all
+h = hidden 
+Shows all hidden protected file
+
+hiberfil.sys
+pagefil.sys
+swapfile.sys
+
+protected files wont shows even you unhide
+
+Order of volatility (Priority)
+1. Register, cache
+2. Running memory
+3. Temporary file systems
+4. Disk
+5. Remote logging/monitoring data
+6. Physical configuration, network topology
+7. Archival media
+
+Order of volatility (Priority)
+1. Memory
+2. Swap spave or Pagefile
+3. 
+
+
+Can have 4 drives (Disk management) 
+MBR, C, D, E, (F, G, H) can be extended
+
+Data Acquisition Methods for storage forensic
+1. Disk-to-image file - Make copy of a drive
+2. Disk-to-disk copy - Collect partition
+3. Disk-to-data file - 
+4. The Sparse copy of a file - Fragment of data
+5. Remote acquisition - In the cloud

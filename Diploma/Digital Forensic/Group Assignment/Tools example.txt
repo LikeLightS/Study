@@ -1,0 +1,6 @@
+Other
+- SIM Manager software (Mobile SIM card forensic)
+- Android debug bridge (adb)
+- TWRP
+- Andriller ce
+- Termux

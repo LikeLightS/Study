@@ -1,0 +1,26 @@
+Documentation and managing crime scene
+First responder
+- Digital investigator
+- Police
+
+Hashing for integrity (Data stay the same)
+Encryption for security
+
+Indexing
+the process of creating a catalog of all hash value
+1. Dash cam SD card - (hash value)
+2. .... - (hash vlaue)
+.
+.
+.
+
+Question
+What are the uses of hash for DF exidence gathering?
+- Proof of authentication for evidence documents collected
+- - Hash secure the integrity of document. Evidence can generate hash and compare to the originals. If same, it is genuine.
+- File management in a forensic image
+- - Uses hashes to index datam identify files, and manage duplicated files. If forensic image has a tons of files, hashes can save time finding them.
+
+
+What are the best practices for acquiring data from any storage devices (Hard disk, optical disk) [Week 3 Website(forensic examination digital evidence)]
+

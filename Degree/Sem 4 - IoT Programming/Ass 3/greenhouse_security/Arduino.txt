@@ -1,0 +1,61 @@
+// PINS
+const int ldrPin = A0; // Light Dependent Resistor (LDR)
+const int pirPin = 2;
+const int buzzerPin = 5;
+const int ledPin = 6;
+
+// Time var
+unsigned long lastSendTime = 0;
+// Send sensor data every 1 seconds
+const int sendInterval = 1000; 
+
+void setup() {
+  Serial.begin(9600);
+  
+  // Configure pins
+  pinMode(pirPin, INPUT);
+  pinMode(ledPin, OUTPUT);
+  pinMode(buzzerPin, OUTPUT);
+  
+  // Off actuator
+  digitalWrite(ledPin, LOW);
+  digitalWrite(buzzerPin, LOW);
+}
+
+void loop() {
+  // ==================================================
+  // Read sensors and send to Raspberry Pi
+  // ==================================================
+  if (millis() - lastSendTime >= sendInterval) {
+    int ldrValue = analogRead(ldrPin);
+    int pirState = digitalRead(pirPin);
+
+    // Send comma-separated string: "PIR_VAL,LDR_VAL"
+    // Expected output = "450,1" or "800,0"
+    Serial.print(ldrValue);
+    Serial.print(",");  
+    Serial.println(pirState);
+
+    lastSendTime = millis(); // Reset timer
+  }
+
+  // ==================================================
+  // Listening to Raspberry Pi for Command
+  // ==================================================
+  if (Serial.available() > 0) {
+    String command = Serial.readStringUntil('\n');
+    command.trim();
+
+    // Actuate based on command received
+    if (command == "ALARM_ON") {
+      digitalWrite(ledPin, HIGH);
+      tone(buzzerPin, 100);
+      // digitalWrite(buzzerPin, HIGH);
+    } 
+    else if (command == "ALARM_OFF") {
+      digitalWrite(ledPin, LOW);
+      // digitalWrite(buzzerPin, LOW);
+      noTone(buzzerPin);
+    }
+  }
+}

@@ -1,0 +1,10 @@
+Develop an application for a simple Point-Of-Sales System for an Ice-Cream Shop
+The system is able to:
+•	Record orders and show total payment for each customer
+•	Validate input.  Examples of validation include input quantity for ingredients and order shouldn’t be negative, check the ingredient amount before confirming an order.
+•	Track the sales and stock of each item by showing the quantity and amount sold for each item, and the quantity of ingredients left.  
+ 
+You need to include three functions in your program:
+•	order – this function takes each customer’s order and prints the total of the order.
+•	sales – this function displays the sales amount and quantity.
+•	stock – this function displays the ingredients left.

@@ -1,0 +1,134 @@
+ Initial Setup Topology
+- 3650 Switches (Power On)
+- Wire
+- PC name & IP
+
+Router IP is assign to Interface, whereas switch is assign to VLAN 
+
+
+
+Switch / Router Config
+1) Startup
+- en
+# conf t
+(config) hostname <input name>
+(config) banner motd #Authorized Users ONLY#
+(config) no ip domain-lookup
+
+(config) line console 0
+(config-line) password <input pass>
+(config-line) login
+(config-line) logging synchronous
+(config-line) exit
+(config) enable secret <input secret>
+
+= Encrypting plaintext password = (EXAMS)
+(config) service password-encryption
+
+= Set Clock =
+(#) clock set 01:11:11 29 September 2024 (EXAMS)
+
+2) SSH
+(config) ip domain-name <input domain-name>
+(config) line vty 0 15
+(config-line) transport input ssh
+(config-line) login local
+(config-line) exit
+
+(config) crypto key generate rsa general-keys mod 1024
+(config) username <ssh name> privilege <15 or less> secret <ssh pass>
+
+3) Create VLAN
+= Create vlan =
+(config) vlan 10
+(config-vlan) name <vlan name>
+(config-vlan) vlan 99
+(config-vlan) name management
+. . . *repeat for all vlan*
+(config-vlan) exit
+
+= Assign interface to vlan =
+(config) interface gigabitEthernet <interface ID> // interface range gigabitEthernet <interface ID range>
+(config-if) switchport mode access
+(config-if) switchport access vlan <vlan id>
+(config-if) exit
+. . . *repeat for all interface*
+(config-if) exit
+
+= Shutdown vlan 1 =
+(config) interface vlan 1
+(config-if) shutdown
+(config-if) exit
+
+= Shutdown other interface =
+(config) interface range gigabitEthernet <interface ID> // interface range gigabitEthernet <interface ID range>
+(config-if) shutdown
+(config-if) exit
+. . . *repeat for all interface 1/0/1-24, 1/1/1-/4*
+(config-if) exit
+
+= Assign switch ip and description =
+(config) interface vlan 99
+(config-line) ip address <ip> <subnet>
+(config-line) description Management Vlan
+(config-line) exit
+
+(config) interface vlan 10
+(config-line) description Users Vlan
+. . . *repeat for all vlan*
+
+= Trunking =
+(config) interface gigabitEthernet <switch's interface>
+(config-line) switchport mode dynamic desirable *On 1 switch* // (config-line) switchport mode trunk *On both swtiches* 
+
+= For Native Trunking =
+(config-line) switchport trunk native vlan 10 *your chosen VLAN* *BOTH SWITCHES*
+
+= For Allowing Cross Trunk = 
+switchport trunk allowed vlan 3,4,8 *your chosen VLAN* *BOTH SWITCHES
+
+
+
+= Saves =
+# copy run start *copy running-config startup-config*
+
+
+Router Config
+= Creating Subinterfaces = 
+(config) interface G0/0/1.10 *10 is VLAN 10*
+(config-subif) description Default Gateway for VLAN 10
+(config-subif) encapsulation dot1Q 10 *10 is VLAN 10*
+(config-subif) ip address x.x.x.x 255.255.255.0
+. . . *repeat for all vlan*                                                                                                                                                                                                                                                                                                                                                                                                                    
+
+= Assign interface = (not for Router-on-a-stick)
+(config) interface gigabitEthernet 0/0/0
+(config-line) ip address <ip> <subnet>
+(config-line) no shutdown
+
+
+= Show Command =
+- sh ip interface br
+- sh vlan br
+- sh interface trunk
+- sh clock (show time)
+- sh ip route (Shows connected ip and interfaces)
+
+
+= PC connect to Switch =
+= in cmd: =
+ssh -l <switch ssh username> <switch ip>
+
+
+//////////// NEW ////////////
+BOTH Switch (Etherchannel)
+int range g1/0/5-6
+shutdown
+switchport mode trunk
+switchport trunk native vlan 99
+channel-group 1 mode active/passive OR desirable/on
+
+BOTH Switch
+int port-channel 1
+Switchport mode trunk
+switchport trunk native vlan 99

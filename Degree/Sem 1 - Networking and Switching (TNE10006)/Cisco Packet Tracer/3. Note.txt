@@ -1,0 +1,15 @@
+Create Hostname & Banner
+1. line console 0
+2. enable secret
+3. line vty
+4. enable ssh on s1 & s2
+5. create 2 VLAN (student & management)
+6. Disable VLAN1
+
+To create SSH traffic
+1. Create Domain Name
+2. Setup Cryptography
+3. Create User
+4. Enable SSH Service
+
+Above consider 70% of stuff

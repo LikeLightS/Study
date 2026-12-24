@@ -1,0 +1,4 @@
+The inside of the file. Using write
+Does it overwrite ALL content?
+New Line12345
+Chicken

@@ -1,0 +1,9 @@
+{
+  "workbench.colorTheme": "Dark Modern",
+  "files.exclude": {
+    // "**/*.exe": true,
+    "**/*.ilk": true,
+    "**/*.obj": true,
+    "**/*.pdb": true
+  },
+}

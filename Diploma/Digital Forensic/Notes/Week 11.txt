@@ -1,0 +1,53 @@
+Explain the roles of computer in assisting the DF investigator.
+1. Assist in gathering evidences
+2. Assist in tracking the criminal suspect
+3. Assist in doing research on IOC
+
+DF toolkit (maybe MCQ)
+- Face mask, gloves, goggles, hat
+- Evidence bag, evidence label
+- Write blocker
+- Screw driver
+- Paraben stronghole bag (Similar to faraday cage)
+
+Anti-forensic techniques (Essay?)
+Data wiping or data sanitization (Essay?)
+
+1. Joey plans to take a suitable professional certification related to computer forensics studies. Which of the following entry-level professional certification related to computer forensics you would recommend?
+DFE *
+CEH - Red team hacking
+CREST - Pentesting
+
+2. Followings are hashing algorithms commonly used to ensure file integrity of a forensic image EXCEPT.
+AES * (Encryption)
+MD-5
+RIPE-MD
+SHA-1
+
+3. MOST common and acceptable standard format for a forensic image is?
+E01 *
+AFF4 (open standard)
+
+4. following is the current file system used by Mac OS (MCQ confirm)
+APFS *
+HFS (old apple)
+JFS (Linux)
+NTFS (Windows)
+
+5. Which of the following terminology commonly used to describe the computer crime known by its technical name of Spear Phishing by the enforcement authority such as the police?
+BEC * (Business Email...)
+ATO (Accound take over)
+
+6. What is the file that is exported for email forensics purpose from a Mozilla Thunderbird email client account?
+MBOX * 
+PST (MS Outlook)
+
+7. Alan found a few suspicious activities and events from the cyber criminals' desktop computer. Which of the following BEST describe these activities and events in digital forensics terminology?
+IOC * 
+
+8. In working with the e-evidences collection and preservation and examination, the DF investigation team usually use an internationally-accepted method(s) and/or Standard Operation Procedures (SOPs). Which of the following standard is commonly referred to and practiced?
+ISO/IEC 17020 *
+
+9. This organization maintains a database of hash signatures for known software.
+NSRL *
+

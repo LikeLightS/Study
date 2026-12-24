@@ -1,0 +1,34 @@
+Class A: 1 - 126
+Syntax for config - 10.x.x.x . Eg: 10.5.5.5
+1st Octet reserved for Network ID
+Others for host.
+
+Class B: 128 - 191
+Syntax for config - 128.65.x.x
+1st & 2nd Octet reserved for Network ID
+Others for host.
+
+Class C: 192 - 223
+Syntax for config - 192.168.10.x
+192.168.10.0 - Network ID
+Eg: 192.168.10.1 - 192.168.10.254 (Host = Devices)
+1st, 2nd & 3rd reserved for Network ID
+Others for host.
+
+*Class assigned by IEEE (worth noting - IEEE/IAR/IETF, they provide law)
+
+Last ID
+0 - Network ID (Represent entire network)
+255 - Broadcast ID
+
+Each Identifier known as Octet
+1 Octet = 1 Byte = 8Bit
+
+IP Address(32 Bits) is Identifier
+All devices must have IP Address (Router, Switch etc)
+
+Speed of Ethernet = 10 Mbps
+Speed of Fast Ethernet = 100Mbps
+Speed of Gigabit Ethernet = 1Gbps
+PC only support Fast Ethernet
+

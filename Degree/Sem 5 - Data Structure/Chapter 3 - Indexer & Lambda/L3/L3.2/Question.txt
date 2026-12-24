@@ -1,0 +1,46 @@
+Question 1
+Implement the following classes.
+Class Room represents the different rooms available in a building. Each room is given a room
+no and a description.
+
+class Room
+{
+private:
+std::string fRoomNo; //unique field using the format R101,R102,R205 etc
+std::string fDesc; //the description of the room, example Meeting room
+public:
+Room();
+Room(const std::string& aRoomNo, const std::string& aDesc);
+const std::string getRoomNo() const; //returns the no of the room
+};
+
+Class RoomIndexer is used to create an indexer for a list of Room objects. Each Room object
+is kept in an array called fList. One way to retrieve a Room from the array us by using an
+indexer that receives an integer to locate the object. Another way is to use the room no to
+locate by extracting the last digit of the room no and use it as an index to the array. Assume
+that there are no duplicates for the last digit.
+
+class RoomIndexer
+{
+private:
+const Room* fList;
+size_t fSize;
+public:
+RoomIndexer(const Room aRoomList[], size_t aSize);
+//indexer to retrieve a Room object using the index of the array
+const Room& operator[](size_t aIndex) const;
+const Room& operator[](const std::string& aKey);
+};
+
+Question 2
+Redesign the RoomIndexer class to make it more flexible by using lambda to replace the
+indexer with string as the key.
+Complete and include the declaration of the function below so that it uses the conversion
+function in Question 1 as the default value.
+const Room& RoomIndexer::get(const std::string& aKey, RoomMap mapFunction = /*
+write the default lambda here */) const;
+Write appropriate declaration for RoomMap to be used as a function type and write the full
+implementation of the function.
+
+Question 3
+Write a suitable main() function to test your indexer and lambda above.

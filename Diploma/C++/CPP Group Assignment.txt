@@ -1,0 +1,243 @@
+/*Team member: Ho Wei Qing, Chia Ming Zhe, Teo Zen Shuen, Teng Wei Ming 
+Group Assignment/DCS1101 */ 
+#include <iostream> 
+#include <iomanip> 
+#include <fstream> 
+using namespace std; 
+void menu1(); 
+void menu2(); 
+float cal(float prc,int qty); 
+void cal2 (float ttl, int qty, float *ttlsum, int *ttlqty); 
+int main() 
+{ 
+	string drinkname[100]; 
+	int quan[100]; 
+	float receiptprice[100]; 
+	int choose, code, quantity; 
+	int flag=1, namenum=1, quannum=1, pricenum=1; 
+	int receiptcount, totalquantity=0; 
+	float price, total=0, totalsum = 0; 
+	float left, change, pay, totalpay=0; 
+	string drinktype; 
+	 
+	ofstream outfile; 
+	outfile.open("Receipt.txt", ios::out); 
+	 
+	ifstream infile; 
+	infile.open("Receipt.txt", ios::in);
+
+	if (!outfile) 
+	{
+		cout<<"File Could Not Be Open!"; 
+		return -1; 
+	} 
+
+	cout<<fixed<<setprecision(2);
+	 
+	do 
+	{		 
+		cout<<"Enter Coffee Code or Juice Code (Coffee - 1, Juice - 2, End - 0) : "+" "; 
+		cin>>choose; 
+		flag = 1; 
+	 
+		if (choose == 1) 
+		{ 
+			menu1 (); 
+			 
+			cout<<"Enter your choice : "; 
+			cin>>code; 
+			cout<<"Enter quantity: "; 
+			cin>>quantity; 
+		 
+			if(code == 1) 
+			{ 
+				price = 8.90; 
+				drinktype = "Espresso   "; 
+			} 
+			else if(code == 2) 
+			{ 
+				price = 6.90; 
+				drinktype = "Latte      "; 
+			} 
+
+			else if(code == 3) 
+			{ 
+				price = 8.90; 
+				drinktype = "Americano   "; 
+			} 
+			else if(code == 4) 
+			{ 
+				price = 7.90; 
+				drinktype = "Cappuccino   "; 
+			} 
+			else 
+			{ 
+				cout<<"Input Error! Please Try Again."<<endl; 
+				flag = 0; 
+			} 
+			 
+			if (flag == 1) 
+			{ 
+				total = cal(price, quantity); 
+				cal2 (total, quantity, &totalsum, &totalquantity); 
+				cout<<endl<<quantity<<" x "<<drinktype<<" RM "<<total<<" (RM "<<price<<" each)"<<endl<<endl; 
+				drinkname[namenum] = drinktype; 
+				quan[quannum] = quantity; 
+				receiptprice[pricenum] = total; 
+				namenum++; 
+				quannum++;
+				pricenum++; 
+			} 
+		}
+	 
+		else if (choose == 2) 
+		{ 
+			menu2(); 
+			 
+			cout<<"Enter your choice : "; 
+			cin>>code; 
+			cout<<"Enter quantity: "; 
+			cin>>quantity; 
+	 
+			if(code == 1) 
+			{ 
+				price = 7.90; 
+				drinktype = "Apple juice"; 
+			} 
+			else if(code == 2) 
+			{ 
+				price = 6.90; 
+				drinktype = "Carrot juice"; 
+			} 
+		 
+			else if(code == 3) 
+			{ 
+				price = 8.90; 
+				drinktype = "Lemon juice"; 
+			} 
+	 
+			else if(code == 4) 
+			{ 
+				price = 6.90; 
+				drinktype = "Banana juice"; 
+			} 
+			 
+			else  
+			{ 
+				cout<<"Input Error! Please Try Again."<<endl; 
+				flag = 0; 
+			} 
+			 
+			if (flag == 1) 
+			{ 
+				total = cal(price, quantity); 
+				cal2 (total, quantity, &totalsum, &totalquantity); 
+				cout<<endl<<quantity<<" x "<<drinktype<<" RM "<<total<<" (RM "<<price<<" each)"<<endl<<endl; 
+				drinkname[namenum] = drinktype; 
+				quan[quannum] = quantity; 
+				receiptprice[pricenum] = total; 
+				namenum++; 
+				quannum++; 
+				pricenum++; 
+			} 
+		} 
+		 
+		else if (choose == 0) 
+		{ 
+			left = totalsum; 
+  
+			while (totalpay < totalsum && totalpay != totalsum ) 
+			{ 
+				cout<<"Please Enter RM "<<left<<endl; 
+				cin>>pay; 
+				totalpay += pay; 
+				left -= pay; 
+				change = totalpay - totalsum; 
+			} 
+			 
+			receiptcount = pricenum;  
+			namenum = 1; 
+			quannum = 1; 
+			pricenum = 1; 
+			outfile<<"  Qty\tDrinks\t\t\tPrice"<<endl; 
+			outfile<<"--------------------------------------------"<<endl; 
+			for(int x=1;x != receiptcount; x++ ) 
+			{ 
+				outfile <<"  "<< quan[quannum] <<"\t"<< drinkname[namenum] <<" "<< "\t\tRM " << receiptprice[pricenum] << endl; 
+				namenum++; 
+				quannum++; 
+				pricenum++; 
+			} 
+			outfile<<endl<<"  "<<totalquantity<<"\tTotal\t\t\t\t"<<"RM "<<totalsum<<endl; 
+			outfile<<"--------------------------------------------"<<endl; 
+			outfile<<"\tCash\t\t\t\t"<<"RM "<<totalpay<<endl; 
+			outfile<<"\tChange\t\t\t"<<"RM "<<change<<endl; 
+			 
+			if(!infile) 
+			{ 
+				cout<<"File Could Not Be Opened!"; 
+				return -1; 
+			} 
+			 
+			if(!infile.eof()) 
+			{ 
+				cout<<fixed<<setprecision(2); 
+				receiptcount = pricenum; 
+				namenum = 1; 
+				quannum = 1; 
+				pricenum = 1; 
+				cout<<"  Qty\tDrinks\t\t\tPrice"<<endl; 
+				cout<<"--------------------------------------------"<<endl; 
+				for(int x=1;x != receiptcount; x++ ) 
+				{ 
+					cout <<"  "<< quan[quannum] <<"\t"<< drinkname[namenum] <<" "<< "\t\tRM " << receiptprice[pricenum] << endl; 
+					namenum++; 
+					quannum++; 
+					pricenum++; 
+				} 
+				cout<<endl<<"  "<<totalquantity<<"\tTotal\t\t\t"<<"RM "<<totalsum<<endl; 
+				cout<<"--------------------------------------------"<<endl; 
+				cout<<"\tCash\t\t\t"<<"RM "<<totalpay<<endl; 
+				cout<<"\tChange\t\t\t"<<"RM "<<change<<endl; 
+			} 
+		} 
+		 
+		else 
+			cout<<"Incorrect Input! Please Try Again"<<endl; 
+		 
+	}while (choose != 0); 
+	 
+	return 0; 
+
+} 
+  
+void menu1 () 
+{ 
+	cout<<"***************COFFEE***************\n"; 
+	cout<<"**\t1. Espresso   RM 5.90\t   **\n"; 
+	cout<<"**\t2. Latte      RM 7.90\t   **\n"; 
+	cout<<"**\t3. Americano  RM 6.90\t   **\n"; 
+	cout<<"**\t4. Cappuccino RM 7.90\t   **\n"; 
+	cout<<"*************************************\n"; 
+} 
+  
+void menu2 () 
+{ 
+	cout<<"*************FRUIT JUICE*************\n"; 
+	cout<<"**\t1. Apple Juice  RM 7.90\t   **\n"; 
+	cout<<"**\t2. Carrot Juice RM 6.90\t   **\n"; 
+	cout<<"**\t3. Lemon Juice  RM 8.90\t   **\n"; 
+	cout<<"**\t4. Banana Juice RM 6.90\t   **\n"; 
+	cout<<"*************************************\n"; 
+} 
+  
+float cal(float prc, int qty) 
+{ 
+	return prc * qty; 
+} 
+  
+void cal2 (float ttl, int qty, float *ttlsum, int *ttlqty) 
+{ 
+	*ttlsum += ttl; 
+	*ttlqty += qty; 
+} 

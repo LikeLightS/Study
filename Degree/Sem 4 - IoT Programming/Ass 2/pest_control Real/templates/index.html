@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Pest Control Dashboard</title>
+        <link rel="stylesheet" href="/static/style.css">
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    </head>
+
+    <body>
+        <header>
+            <h1>Pest Control Dashboard</h1>
+            <p>SWE30011 Assignment 2 (Individual)</p>
+        </header>
+
+        <div class="container">
+            <!-- Metrics -->
+            <div class = "metrics">
+                <div class = "card">
+                    <h3>Light Level</h3>
+                    <p class="value" id="light_level">-</p>
+                    <p class="unit"> LV</p>
+                </div>
+                <div class = "card">
+                    <h3>Air Detections Today</h3>
+                    <p class="value" id="air">-</p>
+                    <p class="unit"> detections</p>
+                </div>
+                <div class = "card">
+                    <h3>Ground Detections Today</h3>
+                    <p class="value" id="ground">-</p>
+                    <p class="unit"> detections</p>
+                </div>
+            </div>
+
+
+            <!-- Sensitivity -->   
+            <div class="sensitivity">
+                <h2>Sensitivity Adjustment</h2>
+                <div class="sens-row">
+                    <label>Day Threshold</label>
+                    <input type="range" id="day_slider" min="0" max="1023", value="1000"
+                        oninput="document.getElementById('day_value').textContent = this.value">
+                    <span id="day_value">1000</span>
+                </div>
+                <div class="sens-row">
+                    <label>Night Threshold</label>
+                    <input type="range" id="night_slider" min="0" max="1023", value="300"
+                        oninput="document.getElementById('night_value').textContent = this.value">
+                    <span id="night_value">300</span>
+                </div>
+                <button class="save-button" onclick="save_sensitivity()">Save</button>
+                <span class="save-status" id="save_status"></span>
+            </div>
+
+            <!-- Line Graph -->
+            <div class = "graph">
+                <div class="graph-controls">
+                    <h2>Pest Activity</h2>
+                    <button id = "button_today" class="toggle-btn active" onclick="load_line_graph('today')">Today</button>
+                    <button id = "button_yesterday" class="toggle-btn" onclick="load_line_graph('yesterday')">Yesterday</button>
+                </div>
+                <div class="chart-container">
+                    <canvas id="line_chart" height="100"></canvas>
+                </div>
+            </div>
+
+
+            <!-- Logs -->   
+            <div class="logs">
+                <h2>Detection Logs (Latest 50)</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Light Level</th>
+                            <th>Air</th>
+                            <th>Ground</th>
+                            <th>Timestamp</th>
+                        </tr>
+                    </thead>
+                    <tbody id="log_table">
+                        <tr><td colspan="5">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <script src="/static/script.js"></script>
+
+        </div>
+    </body>
+</html>

@@ -1,0 +1,10 @@
+ACPO forensics
+Association of Chief Police Officers
+Mostly forensic investigator are policemen. They may hire you to cyber police department.
+
+Imaging software creates forensic image. (FTK imagery, Guymager[Linux], Tableau Forensic Imager{TIM})
+forensic image = clone of the hard drive. C drive, D drive etc
+
+Forensic files - EO1 (Encase)
+
+Total cost of ownership (TCO) = Customization, data migration, training, hardware, maintenance, upgrades

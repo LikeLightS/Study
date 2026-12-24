@@ -1,0 +1,37 @@
+Some prefer command line, because have switches.
+the dash " - " in command line is switches.
+example: certutil -haashfile Secret.txt ND5
+
+dd if=/dev/sda of=/dev/sdb
+dd is a build-in imager program, creates forensics image of hard disk, sda measn hard disk (SCSI Device, ATA). sdb - SCSI Device USB (Secondary)
+if = inputfile of = outputfile
+Hard disk format - ATA(SATA, PATA) SCSI UDE USB
+
+Logical acquisition refers to using software
+Physical acquisition using cables, on forensic workstation (FRED workstation)
+Remote acquisition, remotely from social media account (Example)
+
+EO1 - Propriotry format, owned by company.
+AFF4 -Advanced forensics file format is open source, ppl like due to most software allowed.
+
+John is investigating media
+name 4 forensic artefacts John can gather from the social media account
+- Video/Reels/Shorts
+- Photo/Still image
+- Stories such as boomerang
+- Post/Tweet (text)
+
+Metadata file - EXIF, IPTC, XMP(Adobe)
+
+Thumbcache viewer - thumbnail of video 
+
+Data wiping = Shredder.
+Sanitization method (Pass)
+1 Pass - DoD 5220.22-M
+
+Name and explain 3 ways to hide files and folder in computer
+Vault program, vault app (Android)
+Encryoption programs
+Steganography program
+
+Cryptanalysis skills - decipther ciphertext without knowing secret key

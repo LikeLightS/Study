@@ -1,0 +1,27 @@
+27 Nov - Final (150%)
+Section A (30%) - Theory ~7 Question
+1. LValue/RValue. The do and don't.
+2. Time Complexity. Types of time (linear, expo) and complexity of a given snippet of code.
+3. Design pattern. Explain, Types, Category, Example...
+4. Abstraction
+
+Section B (40%) - Short Question 
+
+
+Section C (80%) - Full Coding (80%)
+1. Linked List + Iterator. Singly = Forward iterator, Doubly = Bidirectional iterator. 
+2. Tree (Nary tree in slides, BTree in Lab 8.1, 9.1)
+
+
+Misc (May appear in either A and/or B):
+1. Templates
+2. Recursion (Know Examples: Fibonacci / Factorial) 
+3. Stack/Queue (Code or draw) 
+4. Linked List & Tree may appear in Section A and B as well. 
+5. Tree Traversal, anything before iterator only. Binary search tree operation. 
+
+
+Exclusion:
+1. Lambda,
+2. Basic Indexer (Possibly on tree only)
+3. Basic Iterator.

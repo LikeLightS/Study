@@ -1,0 +1,21 @@
+Popular crime - Romance scam, Investment scam, Business Email Compromise. (Fake corporate email, sometimes known as CEO fraud/whaling{target bigger fish})
+Malaysia popular crime - [include above 3], ransomware
+(2022)Financial Cybercrime - Investment scam, Macau scam, 
+			   Mule account (Fake company to do money laundering, might hire someone 			   and spent the money for them while "company" using their bank account)
+
+
+EMAIL FORENSIC
+MUA - Mail User Agent/Email client
+MTA - Mail Transfer Agent/EMail server
+Email cybercrime - Business Email Compromise (known as CEO fraud/whaling{target bigger fish}), Spamming email
+
+Prevention
+Email authentication server (RADIUS/TACAC/TACAC+) - DMARC, SPF, DKIM
+
+Microsoft Exchange server, IBM/HCL Domino server, Micro/Focus/GRoupWise Novell Server
+
+Email servers- SMTP(25) server, POP3(110) server, IMAP4 server, 465, 587, 995
+
+Software email clients - Microsoft Outlook, Microsoft Outlook 365, Thunderbird, Alpine/Pine, Eudora, BAT!, Microsoft Outlook Express
+
+Web email clients - Gmail, Outlook/Hotmail, Yahoo!mail, Yandex, Protonmail(Encryption), Tutanota(Encryption)
